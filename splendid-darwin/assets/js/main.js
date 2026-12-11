@@ -337,34 +337,21 @@ out.push("・曲数、楽曲名、テンポ、キー：");
 if (st.recHours > 0) {
 out.push("");
 out.push("Recordingについて");
-out.push(`・希望時間：${st.recHours}時間`);
 out.push("・収録内容（録音する楽器・パート、人数）：");
 out.push("・ご希望の日程（候補を複数）、スタジオ候補：");
 out.push("・ドラム録音の場合、キット構成（タムの数、シンバルの枚数、スネア等の持ち込み有無）：");
-}
-if (st.editVocal > 0 || st.editOther > 0) {
-out.push("");
-out.push("Editについて");
-if (st.editVocal > 0) out.push(`・メインボーカル補正：${st.editVocal}パート`);
-if (st.editOther > 0) out.push(`・リズム修正・BGV補正など：${st.editOther}パート`);
-}
-if (st.mixSongs > 0) {
-out.push("");
-out.push("Mixについて");
-out.push("・（任意）プリプロ、ラフミックス、リファレンス、ご要望：");
 }
 const masteringSongs = st.masteringStandardSongs + st.masteringOwnSongs + st.masteringStemSongs;
 if (masteringSongs > 0) {
 out.push("");
 out.push("Masteringについて");
-if (st.masteringStemSongs > 0) out.push(`・ステムマスタリング：${st.masteringStemSongs}曲`);
 out.push("・配信媒体（CD / サブスク / MV等）：");
 out.push("・納品形態（WAVのビット深度・サンプリングレートの指定、カラオケ音源の要否、DDPの要否など）：");
-out.push("・（任意）リファレンス、ご要望：");
 }
 out.push("");
 out.push("・ご希望の納品時期：");
 out.push(`・お支払い：${st.isCorporate? "事務所・法人様経由": "個人"}`);
+out.push("・（任意）プリプロ、デモ／ラフミックス、リファレンス、ご要望：");
 return out.join("\n");
 };
 
