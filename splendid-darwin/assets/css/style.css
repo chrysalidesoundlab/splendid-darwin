@@ -1525,3 +1525,9 @@ section[id] {
   background: none;
   font-weight: 400;
 }
+
+.hero-wave-bar {
+  height: 22px;
+  opacity: 0.18;
+  margin-top: 1.5rem;
+}
