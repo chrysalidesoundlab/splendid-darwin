@@ -927,6 +927,7 @@ main {
 .field-group {
   display: grid;
   gap: 0.45rem;
+  align-content: start;
 }
 
 .field-row {
@@ -973,8 +974,8 @@ main {
 }
 
 .check-row input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: 21px;
+  height: 21px;
   margin: 0.15rem 0 0;
   accent-color: var(--ink);
   flex-shrink: 0;
@@ -1385,5 +1386,52 @@ main {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Simulator layout refinements */
+.sim-controls .input[type="number"] {
+  max-width: 200px;
+}
+
+.sim-notes {
+  font-size: 0.82rem;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.sim-mobile-total {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .sim-summary {
+    position: static;
+  }
+
+  .sim-mobile-total {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 40;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-md);
+    background: var(--bg-subtle);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .sim-mobile-total .tabular {
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 }

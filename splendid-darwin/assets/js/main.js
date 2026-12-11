@@ -120,15 +120,16 @@
 
     const breakdownEl = sim.querySelector("#sim-breakdown");
     const totalEl = sim.querySelector("#sim-total");
+    const totalMobileEl = document.querySelector("#sim-total-mobile");
     const notesEl = sim.querySelector("#sim-notes");
     const copySimBtn = sim.querySelector("#sim-copy-btn");
     const copySimFeedback = sim.querySelector("#sim-copy-feedback");
 
     const MIX_PRICES = {
       none: { label: "Mixdown なし", price: 0 },
-      small: { label: "Mixdown（小規模：弾き語り・ソロ等）", price: 12000 },
-      standard: { label: "Mixdown（標準：4ピースバンド・打ち込み等）", price: 17000 },
-      large: { label: "Mixdown（大規模：トラック数多・高工数）", price: 20000 },
+      small: { label: "Mixdown（小規模）", price: 12000 },
+      standard: { label: "Mixdown（標準）", price: 17000 },
+      large: { label: "Mixdown（大規模）", price: 20000 },
     };
 
     const yen = (n) => `¥${n.toLocaleString("ja-JP")}`;
@@ -250,6 +251,7 @@
       }
 
       totalEl.textContent = yen(finalTotal);
+      if (totalMobileEl) totalMobileEl.textContent = yen(finalTotal);
 
       const notes = [];
       if (recHours > 0) {

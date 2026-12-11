@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <script src="assets/js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <script src="assets/js/main.js?v=3" defer></script>
 </head>
 
 <body>
@@ -205,17 +205,18 @@
               <div class="field-group">
                 <label class="field-label" for="sim-mix-tier">Mixdown 編成</label>
                 <select class="select" id="sim-mix-tier">
-                  <option value="standard" selected>標準（4ピースバンド・打ち込み等）：¥17,000</option>
-                  <option value="small">小規模（弾き語り・ソロ等）：¥12,000</option>
-                  <option value="large">大規模（トラック数多・高工数）：¥20,000</option>
+                  <option value="standard" selected>標準：¥17,000 / 曲</option>
+                  <option value="small">小規模：¥12,000 / 曲</option>
+                  <option value="large">大規模：¥20,000 / 曲</option>
                   <option value="none">Mixdown を依頼しない</option>
                 </select>
+                <span class="field-help">標準：4ピースバンド・打ち込み等／小規模：弾き語り・ソロ等／大規模：トラック数多・高工数</span>
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="sim-songs">曲数</label>
                 <input class="input tabular" id="sim-songs" type="number" min="1" max="30" value="1">
-                <span class="field-help">4〜6曲でEP割、7曲以上でアルバム割が自動適用</span>
+                <span class="field-help">4〜6曲：EP割／7曲以上：アルバム割</span>
               </div>
             </div>
 
@@ -273,11 +274,15 @@
             </div>
             <p class="sim-notes" id="sim-notes"></p>
             <div class="sim-actions">
-              <button class="btn" type="button" id="sim-copy-btn">見積もり内容をコピー</button>
-              <a class="btn btn-outline" href="contact.html">お問い合わせへ進む</a>
+              <button class="btn btn-outline" type="button" id="sim-copy-btn">見積もり内容をコピー</button>
+              <a class="btn" href="contact.html">お問い合わせへ進む</a>
               <span class="copy-feedback" id="sim-copy-feedback" aria-live="polite"></span>
             </div>
           </aside>
+        </div>
+        <div class="sim-mobile-total" aria-hidden="true">
+          <span>概算合計</span>
+          <span class="tabular" id="sim-total-mobile">¥20,000</span>
         </div>
       </div>
     </section>
