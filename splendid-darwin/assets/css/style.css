@@ -1628,3 +1628,34 @@ section[id] {
     pointer-events: auto;
   }
 }
+
+/* Contact templates accordion */
+.template-stack { display: grid; gap: 0.75rem; }
+.template-acc {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+.template-acc summary {
+  padding: 1rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.template-acc summary::-webkit-details-marker { display: none; }
+.template-acc summary::after {
+  content: "+";
+  margin-left: 0.6rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.template-acc[open] summary::after { content: "−"; }
+.template-acc-body { padding: 0 1.15rem 1.15rem; }
+.template-acc .template-head {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}

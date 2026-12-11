@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=18">
-  <script src="assets/js/main.js?v=18" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <script src="assets/js/main.js?v=19" defer></script>
 </head>
 
 <body>
@@ -119,40 +119,16 @@
           </div>
         </div>
 
-        <div class="template-grid-2">
-          <div class="template-box" style="margin-top: 0;">
-            <div class="template-head">
-              <h3 class="template-title">Edit / Mix / Mastering 用</h3>
-              <div style="display:flex;align-items:center;gap:0.75rem;">
-                <span class="copy-feedback" id="fb-contact-mix" aria-live="polite"></span>
-                <button class="btn btn-sm" type="button" data-copy-target="contact-tpl-mix"
-                  data-feedback-target="fb-contact-mix">コピー</button>
-              </div>
-            </div>
-            <pre class="template-pre" id="contact-tpl-mix">・アーティスト名 / バンド名：
-・担当者名：
-・ご依頼内容（Edit / Mix / Mastering、組み合わせ可）：
-・曲数、楽曲名、テンポ、キー：
-・各曲の編成・トラック数の目安（バンド / 打ち込み / 弾き語り等）：
-・Editの希望（メインボーカル補正、リズム修正、BGV補正など。対象パート数）：
-・Mixの場合、網本がレコーディングした曲があればその曲名（Rec割の対象）：
-・配信媒体（CD / サブスク / MV等）：
-・ご希望の納品時期：
-・お支払い（個人 / 事務所・法人様経由）：
-・ファイル共有サービスURL：
-・（任意）プリプロ、ラフミックス、リファレンス、ご要望：</pre>
-          </div>
-
-          <div class="template-box" style="margin-top: 0;">
-            <div class="template-head">
-              <h3 class="template-title">Recording 用</h3>
-              <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="template-stack">
+          <details class="template-acc">
+            <summary>Recording 用</summary>
+            <div class="template-acc-body">
+              <div class="template-head">
                 <span class="copy-feedback" id="fb-contact-rec" aria-live="polite"></span>
                 <button class="btn btn-sm" type="button" data-copy-target="contact-tpl-rec"
                   data-feedback-target="fb-contact-rec">コピー</button>
               </div>
-            </div>
-            <pre class="template-pre" id="contact-tpl-rec">・アーティスト名 / バンド名：
+              <pre class="template-pre" id="contact-tpl-rec">・アーティスト名 / バンド名：
 ・担当者名：
 ・ご依頼内容（レコーディングのみ / Mix以降も依頼）：
 ・収録内容（録音する楽器・パート、人数）：
@@ -162,7 +138,70 @@
 ・レンタル機材・アンプ等の希望：
 ・お支払い（個人 / 事務所・法人様経由）：
 ・（任意）プリプロ、デモ音源、ご要望：</pre>
-          </div>
+            </div>
+          </details>
+          <details class="template-acc">
+            <summary>Edit 用</summary>
+            <div class="template-acc-body">
+              <div class="template-head">
+                <span class="copy-feedback" id="fb-contact-edit" aria-live="polite"></span>
+                <button class="btn btn-sm" type="button" data-copy-target="contact-tpl-edit"
+                  data-feedback-target="fb-contact-edit">コピー</button>
+              </div>
+              <pre class="template-pre" id="contact-tpl-edit">・アーティスト名 / バンド名：
+・担当者名：
+・曲数、楽曲名：
+・補正の対象（メインボーカル / BGV / 楽器）とパート数：
+・補正の希望（自然に / しっかり目など）：
+・素材の形式（マルチトラック / プロジェクトファイル、使用DAW）：
+・ご希望の納品時期：
+・お支払い（個人 / 事務所・法人様経由）：
+・ファイル共有サービスURL：
+・（任意）ご要望：</pre>
+            </div>
+          </details>
+          <details class="template-acc">
+            <summary>Mix 用</summary>
+            <div class="template-acc-body">
+              <div class="template-head">
+                <span class="copy-feedback" id="fb-contact-mix" aria-live="polite"></span>
+                <button class="btn btn-sm" type="button" data-copy-target="contact-tpl-mix"
+                  data-feedback-target="fb-contact-mix">コピー</button>
+              </div>
+              <pre class="template-pre" id="contact-tpl-mix">・アーティスト名 / バンド名：
+・担当者名：
+・曲数、楽曲名、テンポ、キー：
+・各曲の編成・トラック数の目安（バンド / 打ち込み / 弾き語り等）：
+・網本がレコーディングした曲があればその曲名（Rec割の対象）：
+・Editの希望（メインボーカル補正、リズム修正など。対象パート数）：
+・Masteringも依頼するか：
+・配信媒体（CD / サブスク / MV等）：
+・ご希望の納品時期：
+・お支払い（個人 / 事務所・法人様経由）：
+・ファイル共有サービスURL：
+・（任意）プリプロ、ラフミックス、リファレンス、ご要望：</pre>
+            </div>
+          </details>
+          <details class="template-acc">
+            <summary>Mastering 用</summary>
+            <div class="template-acc-body">
+              <div class="template-head">
+                <span class="copy-feedback" id="fb-contact-mastering" aria-live="polite"></span>
+                <button class="btn btn-sm" type="button" data-copy-target="contact-tpl-mastering"
+                  data-feedback-target="fb-contact-mastering">コピー</button>
+              </div>
+              <pre class="template-pre" id="contact-tpl-mastering">・アーティスト名 / バンド名：
+・担当者名：
+・曲数、楽曲名：
+・網本がMixした作品かどうか（再マスタリング含む）：
+・通常マスタリング / ステムマスタリング：
+・配信媒体（CD / サブスク / MV等）：
+・ご希望の納品時期：
+・お支払い（個人 / 事務所・法人様経由）：
+・ファイル共有サービスURL：
+・（任意）リファレンス、ご要望：</pre>
+            </div>
+          </details>
         </div>
       </div>
     </section>

@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=18">
-  <script src="assets/js/main.js?v=18" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
+  <script src="assets/js/main.js?v=19" defer></script>
 </head>
 
 <body>
@@ -243,7 +243,7 @@
               <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-rec-hours">レコーディング／立会いMix・Mastering<span class="sim-row-sub">¥3,000 / 1h（交通費は別途）</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"><span class="sim-unit">時間</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" placeholder="0" inputmode="decimal"><span class="sim-unit">時間</span></span>
               </div>
               </div>
             </details>
@@ -253,11 +253,11 @@
               <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-edit-vocal">メインボーカル補正<span class="sim-row-sub">¥4,000 / 1パート（全曲分の合計）</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-edit-vocal" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-edit-vocal" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-edit-other">リズム修正・BGV補正など<span class="sim-row-sub">¥2,000 / 1パート（全曲分の合計）</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-edit-other" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-edit-other" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
               </div>
               </div>
             </details>
@@ -267,20 +267,20 @@
               <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-small">小規模<span class="sim-row-sub">弾き語り・ソロ等　¥12,000 / 曲</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mix-small" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-small" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-standard">標準<span class="sim-row-sub">バンド、80トラックまでの打ち込み楽曲　¥17,000 / 曲</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mix-standard" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-standard" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-large">大規模<span class="sim-row-sub">トラック数・作業工数が多い曲　¥20,000〜 / 曲（概算は¥20,000）</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <p class="sim-note">Mix合計4〜6曲でEP割（¥1,000引き／曲）、7曲以上でアルバム割（¥2,000引き／曲）が自動で付きます。</p>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-rec-discount-songs">うち、網本がレコーディングした曲<span class="sim-row-sub">Rec割 ¥2,000引き / 曲（EP割・アルバム割と併用可）</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-rec-discount-songs" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-rec-discount-songs" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               </div>
             </details>
@@ -290,15 +290,15 @@
               <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-standard">通常<span class="sim-row-sub">網本以外がMixした作品　¥4,000 / 曲</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mastering-standard" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-standard" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-own">網本Mix作品<span class="sim-row-sub">再マスタリングも同額　¥3,000 / 曲</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mastering-own" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-own" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-stem">ステムマスタリング<span class="sim-row-sub">¥5,000 / 曲</span></label>
-                <span class="sim-num"><input class="input tabular" id="sim-mastering-stem" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-stem" type="number" min="0" max="30" step="1" placeholder="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               </div>
             </details>
