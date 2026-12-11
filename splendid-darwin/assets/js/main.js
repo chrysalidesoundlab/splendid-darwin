@@ -117,7 +117,7 @@
     const masteringStandardEl = sim.querySelector("#sim-mastering-standard");
     const masteringOwnEl = sim.querySelector("#sim-mastering-own");
     const masteringStemEl = sim.querySelector("#sim-mastering-stem");
-    const recDiscountEl = sim.querySelector("#sim-rec-discount");
+    const recDiscountEl = sim.querySelector("#sim-rec-discount-songs");
     const recHoursEl = sim.querySelector("#sim-rec-hours");
     const editVocalEl = sim.querySelector("#sim-edit-vocal");
     const editOtherEl = sim.querySelector("#sim-edit-other");
@@ -146,7 +146,7 @@
       const masteringStandardSongs = countOf(masteringStandardEl);
       const masteringOwnSongs = countOf(masteringOwnEl);
       const masteringStemSongs = countOf(masteringStemEl);
-      const wantRecDiscount = recDiscountEl.checked;
+      const recDiscountSongsRaw = countOf(recDiscountEl);
       const recHours = Math.max(0, Math.min(100, Number.parseFloat(recHoursEl.value || "0") || 0));
       const editVocal = Math.max(0, Math.min(100, Number.parseInt(editVocalEl.value || "0", 10) || 0));
       const editOther = Math.max(0, Math.min(100, Number.parseInt(editOtherEl.value || "0", 10) || 0));
@@ -154,6 +154,7 @@
 
       const hasMix = mixSongs > 0;
       recDiscountEl.disabled = !hasMix;
+      const recDiscountSongs = Math.min(recDiscountSongsRaw, mixSongs);
 
       const lines = [];
       let subtotal = 0;
@@ -191,14 +192,20 @@
           multiDiscountPerSong = 1000;
           multiDiscountName = "EP割（4〜6曲）";
         }
-        const recDiscountPerSong = wantRecDiscount ? 2000 : 0;
-        const perSongDiscount = multiDiscountPerSong + recDiscountPerSong;
-        if (perSongDiscount > 0) {
-          const totalDiscount = perSongDiscount * mixSongs;
+        if (multiDiscountPerSong > 0) {
+          const totalDiscount = multiDiscountPerSong * mixSongs;
           subtotal -= totalDiscount;
-          const tags = [multiDiscountName, wantRecDiscount ? "Rec割" : ""].filter(Boolean).join(" + ");
           lines.push({
-            label: `${tags}（${yen(perSongDiscount)}/曲引き）× ${mixSongs}曲`,
+            label: `${multiDiscountName}（${yen(multiDiscountPerSong)}/曲引き）× ${mixSongs}曲`,
+            value: `-${yen(totalDiscount)}`,
+            isDiscount: true,
+          });
+        }
+        if (recDiscountSongs > 0) {
+          const totalDiscount = 2000 * recDiscountSongs;
+          subtotal -= totalDiscount;
+          lines.push({
+            label: `Rec割（¥2,000/曲引き）× ${recDiscountSongs}曲`,
             value: `-${yen(totalDiscount)}`,
             isDiscount: true,
           });
@@ -256,7 +263,7 @@
 
       const notes = [];
       if (recHours > 0) {
-        notes.push("※REC・立会いは、神奈川県川崎市多摩区からの交通費を別途頂戴いたします。");
+        notes.push("※REC・立会いは、川崎からの交通費を別途請求いたします。");
       }
       notes.push("※ライブ録音のミックスダウン、オンラインDTMレッスンは別途お見積り（要相談）となります。");
       notesEl.textContent = notes.join(" ");

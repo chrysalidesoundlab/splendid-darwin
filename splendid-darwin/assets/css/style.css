@@ -1549,3 +1549,37 @@ section[id] {
   color: var(--ink);
   text-decoration: underline;
 }
+
+/* Simulator rows with dropdowns */
+.sim-service { gap: 0.35rem; }
+.sim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+}
+.sim-row + .sim-row { border-top: 1px solid var(--border); }
+.sim-row-label { font-size: 0.92rem; font-weight: 500; }
+.sim-row-sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+.sim-select {
+  width: 8.5rem;
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sim-select:disabled { opacity: 0.45; }
+.sim-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+@media (max-width: 480px) {
+  .sim-select { width: 7rem; }
+}
