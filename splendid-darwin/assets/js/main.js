@@ -158,6 +158,12 @@
       const lines = [];
       let subtotal = 0;
 
+      if (recHours > 0) {
+        const recTotal = Math.round(recHours * 3000);
+        subtotal += recTotal;
+        lines.push({ label: `REC・立会い × ${recHours}h`, value: yen(recTotal) });
+      }
+
       if (editVocal > 0) {
         const vocalTotal = editVocal * 4000;
         subtotal += vocalTotal;
@@ -215,11 +221,6 @@
         lines.push({ label: `ステムマスタリング × ${masteringStemSongs}曲`, value: yen(total) });
       }
 
-      if (recHours > 0) {
-        const recTotal = Math.round(recHours * 3000);
-        subtotal += recTotal;
-        lines.push({ label: `REC・立会い × ${recHours}h`, value: yen(recTotal) });
-      }
 
       let finalTotal = subtotal;
       if (isCorporate && subtotal > 0) {

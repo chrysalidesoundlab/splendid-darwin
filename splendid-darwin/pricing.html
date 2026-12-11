@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
-  <script src="assets/js/main.js?v=11" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <script src="assets/js/main.js?v=12" defer></script>
 </head>
 
 <body>
@@ -61,6 +61,11 @@
       <div class="container">
         <p class="eyebrow">Pricing &amp; Guidelines</p>
         <h1 class="page-hero-title">料金表 <span class="badge">2027/1/1以降ご依頼分</span></h1>
+        <nav class="page-anchors" aria-label="料金ページ内">
+          <a href="#rates-heading">基本料金</a>
+          <a href="#simulator">料金シミュレーター</a>
+          <a href="#guide">ご依頼の前に</a>
+        </nav>
       </div>
     </section>
 
@@ -73,6 +78,35 @@
           </div>
         </div>
         <div class="pricing-grid">
+
+          <article class="price-card">
+            <h3 class="price-card-title">REC・立会い</h3>
+            <dl class="price-rows">
+              <div class="price-row">
+                <dt>レコーディング</dt>
+                <dd>¥3,000 / 1h</dd>
+              </div>
+              <div class="price-row">
+                <dt>立会いMix, Mastering</dt>
+                <dd>¥3,000 / 1h</dd>
+              </div>
+            </dl>
+            <p class="price-footnote">※交通費は神奈川県川崎市多摩区から別途かかります。</p>
+          </article>
+
+          <article class="price-card">
+            <h3 class="price-card-title">EDIT</h3>
+            <dl class="price-rows">
+              <div class="price-row">
+                <dt>メインボーカル補正</dt>
+                <dd>¥4,000 / 1パート</dd>
+              </div>
+              <div class="price-row">
+                <dt>リズム修正、BGV補正など</dt>
+                <dd>¥2,000 / 1パート</dd>
+              </div>
+            </dl>
+          </article>
           <article class="price-card">
             <h3 class="price-card-title">Mixdown</h3>
             <dl class="price-rows">
@@ -105,35 +139,6 @@
               <div class="price-row">
                 <dt>ステムマスタリング</dt>
                 <dd>¥5,000 / 1曲</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="price-card">
-            <h3 class="price-card-title">REC・立会い</h3>
-            <dl class="price-rows">
-              <div class="price-row">
-                <dt>レコーディング</dt>
-                <dd>¥3,000 / 1h</dd>
-              </div>
-              <div class="price-row">
-                <dt>立会いMix, Mastering</dt>
-                <dd>¥3,000 / 1h</dd>
-              </div>
-            </dl>
-            <p class="price-footnote">※神奈川県川崎市多摩区からの交通費を別途頂戴いたします。</p>
-          </article>
-
-          <article class="price-card">
-            <h3 class="price-card-title">EDIT</h3>
-            <dl class="price-rows">
-              <div class="price-row">
-                <dt>メインボーカル補正</dt>
-                <dd>¥4,000 / 1パート</dd>
-              </div>
-              <div class="price-row">
-                <dt>リズム修正、BGV補正など</dt>
-                <dd>¥2,000 / 1パート</dd>
               </div>
             </dl>
           </article>
@@ -174,9 +179,9 @@
         <div class="payment-notes-box" aria-labelledby="payment-notes-heading">
           <h3 class="payment-notes-title" id="payment-notes-heading">お支払い・ご注意事項</h3>
           <ul class="payment-notes-list">
-            <li>Edit / Mix / Mastering のお支払い方法は銀行振り込みにてお願いいたします。</li>
-            <li>Recording のお支払いはご利用当日に現金でお願いいたします。</li>
-            <li>事務所・法人様経由のお支払いの場合は、消費税相当額として10%を上乗せいたします。</li>
+            <li>Edit / Mix / Mastering は銀行振り込みでお願いします。</li>
+            <li>Recording は当日現金でお願いします。</li>
+            <li>事務所・法人様経由の場合は、消費税相当額として10%を上乗せします。</li>
           </ul>
         </div>
       </div>
@@ -193,6 +198,15 @@
 
         <div class="sim-layout" data-pricing-sim>
           <div class="sim-controls">
+
+            <fieldset class="sim-service">
+              <legend>REC・立会い <span class="sim-service-price">¥3,000 / 1h</span></legend>
+              <div class="field-group">
+                <label class="field-label" for="sim-rec-hours">レコーディング／立会いMix・Masteringの時間</label>
+                <input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0">
+                <span class="field-help">0.5時間単位（交通費は別途）</span>
+              </div>
+            </fieldset>
 
             <fieldset class="sim-service">
               <legend>EDIT <span class="sim-service-price">¥2,000〜 / パート</span></legend>
@@ -226,7 +240,7 @@
                 <div class="field-group">
                   <label class="field-label" for="sim-mix-large">大規模 ¥20,000〜</label>
                   <input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" value="0">
-                  <span class="field-help">トラック数多・高工数（曲）。概算は¥20,000で計算</span>
+                  <span class="field-help">トラック数・作業工数が多い曲。概算では¥20,000で計算します</span>
                 </div>
               </div>
               <span class="field-help">Mix合計4〜6曲：EP割 ¥1,000引き／7曲以上：アルバム割 ¥2,000引き（1曲あたり）</span>
@@ -234,7 +248,7 @@
                 <input id="sim-rec-discount" type="checkbox">
                 <span>
                   <span class="check-title">網本がレコーディングを担当した作品（Rec割）</span>
-                  <span class="check-sub">Mix 1曲につき ¥2,000引き（EP割・アルバム割と併用可）</span>
+                  <span class="check-sub">Mix 1曲につき ¥2,000引き（EP割・アルバム割と併用できます）</span>
                 </span>
               </label>
             </fieldset>
@@ -261,15 +275,6 @@
             </fieldset>
 
             <fieldset class="sim-service">
-              <legend>REC・立会い <span class="sim-service-price">¥3,000 / 1h</span></legend>
-              <div class="field-group">
-                <label class="field-label" for="sim-rec-hours">レコーディング／立会いMix・Masteringの時間</label>
-                <input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0">
-                <span class="field-help">0.5時間単位（交通費は別途）</span>
-              </div>
-            </fieldset>
-
-            <fieldset class="sim-service">
               <legend>お支払い条件</legend>
               <label class="check-row">
                 <input id="sim-corporate" type="checkbox">
@@ -282,7 +287,7 @@
           </div>
 
           <aside class="sim-summary" aria-live="polite" aria-label="概算見積もり結果">
-            <h3 class="sim-summary-title">概算お見積り</h3>
+            <h3 class="sim-summary-title">概算見積もり</h3>
             <ul class="sim-breakdown" id="sim-breakdown"></ul>
             <div class="sim-total-row">
               <span class="sim-total-label">概算合計</span>
@@ -291,7 +296,7 @@
             <p class="sim-notes" id="sim-notes"></p>
             <div class="sim-actions">
               <button class="btn btn-outline" type="button" id="sim-copy-btn">見積もり内容をコピー</button>
-              <a class="btn" href="contact.html">お問い合わせへ進む</a>
+              <a class="btn" href="contact.html">お問い合わせ</a>
               <span class="copy-feedback" id="sim-copy-feedback" aria-live="polite"></span>
             </div>
           </aside>
@@ -312,6 +317,15 @@
           </div>
         </div>
 <div class="guide-stack">
+
+          <article class="guide-panel">
+            <h3>Recording について</h3>
+            <p>基本は東京都内のスタジオで対応します。希望のスタジオがある場合は事前にお知らせください。</p>
+            <p>マイク本数の少ない収録は機材の持ち出しが可能です。4ch以上の同時録音は、機材レンタルのできるスタジオをお使いください。</p>
+            <p class="price-footnote">
+              ※お支払いは当日現金でお願いします。
+            </p>
+</article>
           <article class="guide-panel">
             <h3>Edit, Mix, Mastering について</h3>
             <p>素材は以下のいずれかでご用意ください。</p>
@@ -321,22 +335,13 @@
             </ul>
             <p>Gigafile便、Dropboxなどで共有し、<a href="contact.html">テンプレート</a>と併せてご連絡ください。1週間以内に返信します。</p>
             <p class="price-footnote">
-              ※キャンセルは初稿提出時まで。修正対応・納品後は承れません。
-            </p>
-</article>
-
-          <article class="guide-panel">
-            <h3>Recording について</h3>
-            <p>基本は東京都内のスタジオで対応します。希望のスタジオがある場合は事前にご相談ください。</p>
-            <p>マイク本数の少ない収録は機材の持ち出しが可能です。4ch以上の同時録音は、機材レンタルのできるスタジオをご利用ください。</p>
-            <p class="price-footnote">
-              ※お支払いは当日現金でお願いいたします。
+              ※キャンセルは初稿提出時まで。修正対応・納品後はお受けできません。
             </p>
 </article>
 
           <article class="guide-panel">
             <h3>Lesson について</h3>
-            <p>DAWの基礎、ミキシング、作編曲など。対応DAWは<a href="index.html#equipments">Equipments</a>をご覧ください。</p>
+            <p>DAWの基礎、ミキシング、作編曲などに対応します。対応DAWは<a href="index.html#equipments">Equipment</a>をご覧ください。</p>
           </article>
         </div>
       </div>
