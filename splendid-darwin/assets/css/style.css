@@ -1615,3 +1615,16 @@ section[id] {
 }
 .sim-num .input { width: 6.5rem; text-align: right; }
 .sim-unit { font-size: 0.85rem; color: var(--ink-muted); min-width: 2.6em; }
+
+/* Mobile total bar: only while simulator is on screen */
+@media (max-width: 860px) {
+  .sim-mobile-total {
+    transform: translateY(calc(100% + 1.5rem));
+    transition: transform 0.25s ease;
+    pointer-events: none;
+  }
+  .sim-mobile-total.is-visible {
+    transform: none;
+    pointer-events: auto;
+  }
+}

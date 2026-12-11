@@ -321,5 +321,18 @@
     });
 
     renderSimulation();
+
+    const mobileTotalBar = document.querySelector(".sim-mobile-total");
+    const simSection = document.querySelector("#simulator");
+    if (mobileTotalBar && simSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          mobileTotalBar.classList.toggle("is-visible", entries[0].isIntersecting);
+        },
+        { rootMargin: "-15% 0px -15% 0px" }
+      ).observe(simSection);
+    } else if (mobileTotalBar) {
+      mobileTotalBar.classList.add("is-visible");
+    }
   }
 })();
