@@ -1,0 +1,293 @@
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------------------
+     Sticky Header Scroll State
+     ------------------------------------------------------------------------ */
+  const header = document.querySelector("[data-site-header]");
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 16);
+    };
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile Navigation Toggle
+     ------------------------------------------------------------------------ */
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const navList = document.querySelector("[data-nav-list]");
+
+  if (navToggle && navList) {
+    const setNavOpen = (open) => {
+      navList.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    };
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      setNavOpen(!isOpen);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navList.classList.contains("is-open")) {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        navList.classList.contains("is-open") &&
+        !navList.contains(event.target) &&
+        !navToggle.contains(event.target)
+      ) {
+        setNavOpen(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Clipboard Copy Helper
+     ------------------------------------------------------------------------ */
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    document.body.removeChild(area);
+  }
+
+  function flashFeedback(el, message) {
+    if (!el) return;
+    el.textContent = message;
+    window.clearTimeout(el._clearTimer);
+    el._clearTimer = window.setTimeout(() => {
+      el.textContent = "";
+    }, 2600);
+  }
+
+  document.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-copy-target], [data-copy-text]");
+    if (!btn) return;
+
+    let textToCopy = btn.getAttribute("data-copy-text") || "";
+    const targetId = btn.getAttribute("data-copy-target");
+    if (targetId) {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        textToCopy = targetEl.textContent.trim();
+      }
+    }
+    if (!textToCopy) return;
+
+    const feedbackId = btn.getAttribute("data-feedback-target");
+    const feedbackEl = feedbackId
+      ? document.getElementById(feedbackId)
+      : btn.parentElement?.querySelector(".copy-feedback");
+
+    try {
+      await copyText(textToCopy);
+      flashFeedback(feedbackEl, "コピーしました");
+    } catch {
+      flashFeedback(feedbackEl, "コピーに失敗しました");
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     Pricing Simulator
+     ------------------------------------------------------------------------ */
+  const sim = document.querySelector("[data-pricing-sim]");
+  if (sim) {
+    const mixTierEl = sim.querySelector("#sim-mix-tier");
+    const songsEl = sim.querySelector("#sim-songs");
+    const masteringEl = sim.querySelector("#sim-mastering");
+    const recDiscountEl = sim.querySelector("#sim-rec-discount");
+    const recHoursEl = sim.querySelector("#sim-rec-hours");
+    const editVocalEl = sim.querySelector("#sim-edit-vocal");
+    const editOtherEl = sim.querySelector("#sim-edit-other");
+    const corporateEl = sim.querySelector("#sim-corporate");
+
+    const breakdownEl = sim.querySelector("#sim-breakdown");
+    const totalEl = sim.querySelector("#sim-total");
+    const notesEl = sim.querySelector("#sim-notes");
+    const copySimBtn = sim.querySelector("#sim-copy-btn");
+    const copySimFeedback = sim.querySelector("#sim-copy-feedback");
+
+    const MIX_PRICES = {
+      none: { label: "Mixdown なし", price: 0 },
+      small: { label: "Mixdown（小規模：弾き語り・ソロ等）", price: 12000 },
+      standard: { label: "Mixdown（標準：4ピースバンド・打ち込み等）", price: 17000 },
+      large: { label: "Mixdown（大規模：トラック数多・高工数）", price: 20000 },
+    };
+
+    const yen = (n) => `¥${n.toLocaleString("ja-JP")}`;
+    let lastSummaryText = "";
+
+    const renderSimulation = () => {
+      const mixTier = MIX_PRICES[mixTierEl.value] || MIX_PRICES.none;
+      const songs = Math.max(1, Math.min(30, Number.parseInt(songsEl.value || "1", 10) || 1));
+      const wantMastering = masteringEl.checked;
+      const wantRecDiscount = recDiscountEl.checked;
+      const recHours = Math.max(0, Math.min(100, Number.parseInt(recHoursEl.value || "0", 10) || 0));
+      const editVocal = Math.max(0, Math.min(100, Number.parseInt(editVocalEl.value || "0", 10) || 0));
+      const editOther = Math.max(0, Math.min(100, Number.parseInt(editOtherEl.value || "0", 10) || 0));
+      const isCorporate = corporateEl.checked;
+
+      const hasMix = mixTier.price > 0;
+      recDiscountEl.disabled = !hasMix;
+
+      const lines = [];
+      let subtotal = 0;
+
+      if (hasMix) {
+        const mixTotal = mixTier.price * songs;
+        subtotal += mixTotal;
+        lines.push({
+          label: `${mixTier.label} × ${songs}曲`,
+          value: yen(mixTotal),
+        });
+
+        let multiDiscountPerSong = 0;
+        let multiDiscountName = "";
+        if (songs >= 7) {
+          multiDiscountPerSong = 2000;
+          multiDiscountName = "アルバム割（7曲以上）";
+        } else if (songs >= 4) {
+          multiDiscountPerSong = 1000;
+          multiDiscountName = "EP割（4〜6曲）";
+        }
+
+        const recDiscountPerSong = wantRecDiscount ? 2000 : 0;
+        const perSongDiscount = multiDiscountPerSong + recDiscountPerSong;
+
+        if (perSongDiscount > 0) {
+          const totalDiscount = perSongDiscount * songs;
+          subtotal -= totalDiscount;
+          const tags = [multiDiscountName, wantRecDiscount ? "Rec割" : ""].filter(Boolean).join(" + ");
+          lines.push({
+            label: `${tags}（${yen(perSongDiscount)}/曲引き）× ${songs}曲`,
+            value: `-${yen(totalDiscount)}`,
+            isDiscount: true,
+          });
+        }
+      }
+
+      if (wantMastering) {
+        const masterUnit = hasMix ? 3000 : 4000;
+        const masterTotal = masterUnit * songs;
+        subtotal += masterTotal;
+        lines.push({
+          label: `Mastering（${hasMix ? "網本Mix担当価格" : "通常"}）× ${songs}曲`,
+          value: yen(masterTotal),
+        });
+      }
+
+      if (recHours > 0) {
+        const recTotal = recHours * 3000;
+        subtotal += recTotal;
+        lines.push({
+          label: `REC・立会い（Mix, Mastering）× ${recHours}h`,
+          value: yen(recTotal),
+        });
+      }
+
+      if (editVocal > 0) {
+        const vocalTotal = editVocal * 4000;
+        subtotal += vocalTotal;
+        lines.push({
+          label: `EDIT（メインボーカル補正）× ${editVocal}パート`,
+          value: yen(vocalTotal),
+        });
+      }
+
+      if (editOther > 0) {
+        const otherTotal = editOther * 2000;
+        subtotal += otherTotal;
+        lines.push({
+          label: `EDIT（リズム修正・BGV補正など）× ${editOther}パート`,
+          value: yen(otherTotal),
+        });
+      }
+
+      let finalTotal = subtotal;
+      if (isCorporate && subtotal > 0) {
+        const tax = Math.round(subtotal * 0.1);
+        finalTotal += tax;
+        lines.push({
+          label: "事務所・法人様経由（消費税相当額 10%）",
+          value: `+${yen(tax)}`,
+        });
+      }
+
+      breakdownEl.innerHTML = "";
+      if (lines.length === 0) {
+        const li = document.createElement("li");
+        li.innerHTML = "<span>項目を選択してください</span><span class='tabular'>¥0</span>";
+        breakdownEl.appendChild(li);
+      } else {
+        lines.forEach((line) => {
+          const li = document.createElement("li");
+          if (line.isDiscount) li.classList.add("is-discount");
+          const left = document.createElement("span");
+          left.textContent = line.label;
+          const right = document.createElement("span");
+          right.className = "tabular";
+          right.textContent = line.value;
+          li.append(left, right);
+          breakdownEl.appendChild(li);
+        });
+      }
+
+      totalEl.textContent = yen(finalTotal);
+
+      const notes = [];
+      if (recHours > 0) {
+        notes.push("※REC・立会いは、神奈川県川崎市多摩区からの交通費を別途頂戴いたします。");
+      }
+      notes.push("※ライブ録音のミックスダウン、オンラインDTMレッスンは別途お見積り（要相談）となります。");
+      notesEl.textContent = notes.join(" ");
+
+      lastSummaryText = [
+        "【chrysalide sound lab 概算見積もり】",
+        ...lines.map((l) => `・${l.label}: ${l.value}`),
+        `概算合計: ${yen(finalTotal)}`,
+      ].join("\n");
+    };
+
+    [
+      mixTierEl,
+      songsEl,
+      masteringEl,
+      recDiscountEl,
+      recHoursEl,
+      editVocalEl,
+      editOtherEl,
+      corporateEl,
+    ].forEach((el) => {
+      el.addEventListener("input", renderSimulation);
+      el.addEventListener("change", renderSimulation);
+    });
+
+    copySimBtn?.addEventListener("click", async () => {
+      try {
+        await copyText(lastSummaryText);
+        flashFeedback(copySimFeedback, "見積もり内訳をコピーしました");
+      } catch {
+        flashFeedback(copySimFeedback, "コピーに失敗しました");
+      }
+    });
+
+    renderSimulation();
+  }
+})();
