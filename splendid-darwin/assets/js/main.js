@@ -346,10 +346,10 @@ if (masteringSongs > 0) {
 out.push("");
 out.push("Masteringについて");
 out.push("・配信媒体（CD / サブスク / MV等）：");
-out.push("・納品形態（WAVのビット深度・サンプリングレートの指定、カラオケ音源の要否、DDPの要否など）：");
 }
 out.push("");
 out.push("・ご希望の納品時期：");
+out.push("・納品形態（WAVのビット深度・サンプリングレートの指定、カラオケ音源の要否、DDPの要否など）：");
 out.push(`・お支払い：${st.isCorporate? "事務所・法人様経由": "個人"}`);
 out.push("・（任意）プリプロ、デモ／ラフミックス、リファレンス、ご要望：");
 return out.join("\n");
