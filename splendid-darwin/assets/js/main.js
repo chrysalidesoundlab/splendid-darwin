@@ -367,9 +367,6 @@ out.push("・（任意）リファレンス、ご要望：");
 out.push("");
 out.push("・ご希望の納品時期：");
 out.push(`・お支払い：${st.isCorporate? "事務所・法人様経由": "個人"}`);
-if (st.editVocal > 0 || st.editOther > 0) {
-out.push("・ファイル共有サービスURL：");
-}
 return out.join("\n");
 };
 
