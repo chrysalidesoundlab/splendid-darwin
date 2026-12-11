@@ -227,7 +227,7 @@
         const tax = Math.round(subtotal * 0.1);
         finalTotal += tax;
         lines.push({
-          label: "事務所・法人様経由（消費税相当額 10%）",
+          label: "事務所・法人様経由（+10%）",
           value: `+${yen(tax)}`,
         });
       }
