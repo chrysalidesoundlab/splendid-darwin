@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <script src="assets/js/main.js?v=8" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <script src="assets/js/main.js?v=9" defer></script>
 </head>
 
 <body>
@@ -112,6 +112,10 @@
                 <dt>網本がMixを担当した作品</dt>
                 <dd>¥3,000 / 1曲</dd>
               </div>
+              <div class="price-row">
+                <dt>ステムマスタリング</dt>
+                <dd>¥5,000 / 1曲</dd>
+              </div>
             </dl>
           </article>
 
@@ -149,8 +153,8 @@
           <div class="consult-info">
             <h3 class="consult-title">その他・別途お見積り（ご相談ください）</h3>
             <ul class="consult-items">
-              <li><strong>ライブ録音のミックスダウン</strong>（作業工数に応じてお見積り）</li>
-              <li><strong>オンラインDTMレッスン</strong>（内容に応じてお見積り）</li>
+              <li><strong>ライブ録音のミックスダウン</strong>（収録環境・トラック数に応じてお見積り）</li>
+              <li><strong>オンラインDTMレッスン</strong>（レベル・内容に応じてお見積り）</li>
             </ul>
           </div>
           <a class="btn btn-outline btn-sm" href="contact.html">ご相談ください →</a>
@@ -223,17 +227,17 @@
                 <div class="field-group">
                   <label class="field-label" for="sim-mix-small">小規模 ¥12,000</label>
                   <input class="input tabular" id="sim-mix-small" type="number" min="0" max="30" value="0">
-                  <span class="field-help">弾き語り・ソロ等</span>
+                  <span class="field-help">弾き語り・ソロ等（曲）</span>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="sim-mix-standard">標準 ¥17,000</label>
                   <input class="input tabular" id="sim-mix-standard" type="number" min="0" max="30" value="0">
-                  <span class="field-help">バンド、80トラックまでの打ち込み楽曲</span>
+                  <span class="field-help">バンド、80トラックまでの打ち込み楽曲（曲）</span>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="sim-mix-large">大規模 ¥20,000〜</label>
                   <input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" value="0">
-                  <span class="field-help">トラック数多・高工数</span>
+                  <span class="field-help">トラック数多・高工数（曲）。概算は¥20,000で計算</span>
                 </div>
               </div>
               <span class="field-help">Mix合計4〜6曲：EP割 ¥1,000引き／7曲以上：アルバム割 ¥2,000引き（1曲あたり）</span>
@@ -248,14 +252,21 @@
 
             <fieldset class="sim-service">
               <legend><span class="sim-service-num">03</span> Mastering <span class="sim-service-price">¥3,000〜 / 曲</span></legend>
-              <div class="field-row">
+              <div class="field-row field-row-3">
                 <div class="field-group">
                   <label class="field-label" for="sim-mastering-standard">通常 ¥4,000</label>
                   <input class="input tabular" id="sim-mastering-standard" type="number" min="0" max="30" value="0">
+                  <span class="field-help">網本以外がMixした作品（曲）</span>
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="sim-mastering-own">網本Mix作品 ¥3,000</label>
                   <input class="input tabular" id="sim-mastering-own" type="number" min="0" max="30" value="0">
+                  <span class="field-help">再マスタリングも同額（曲）</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-mastering-stem">ステム ¥5,000</label>
+                  <input class="input tabular" id="sim-mastering-stem" type="number" min="0" max="30" value="0">
+                  <span class="field-help">ステムマスタリング（曲）</span>
                 </div>
               </div>
             </fieldset>
@@ -265,7 +276,7 @@
               <div class="field-group">
                 <label class="field-label" for="sim-rec-hours">レコーディング／立会いMix・Masteringの時間</label>
                 <input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0">
-                <span class="field-help">交通費は別途請求</span>
+                <span class="field-help">0.5時間単位で入力できます（交通費は別途）</span>
               </div>
             </fieldset>
 

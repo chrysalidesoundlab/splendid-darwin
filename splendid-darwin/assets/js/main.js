@@ -116,6 +116,7 @@
     };
     const masteringStandardEl = sim.querySelector("#sim-mastering-standard");
     const masteringOwnEl = sim.querySelector("#sim-mastering-own");
+    const masteringStemEl = sim.querySelector("#sim-mastering-stem");
     const recDiscountEl = sim.querySelector("#sim-rec-discount");
     const recHoursEl = sim.querySelector("#sim-rec-hours");
     const editVocalEl = sim.querySelector("#sim-edit-vocal");
@@ -144,6 +145,7 @@
       const mixSongs = mixCounts.reduce((sum, tier) => sum + tier.songs, 0);
       const masteringStandardSongs = countOf(masteringStandardEl);
       const masteringOwnSongs = countOf(masteringOwnEl);
+      const masteringStemSongs = countOf(masteringStemEl);
       const wantRecDiscount = recDiscountEl.checked;
       const recHours = Math.max(0, Math.min(100, Number.parseFloat(recHoursEl.value || "0") || 0));
       const editVocal = Math.max(0, Math.min(100, Number.parseInt(editVocalEl.value || "0", 10) || 0));
@@ -207,6 +209,11 @@
         subtotal += total;
         lines.push({ label: `Mastering（網本Mix作品）× ${masteringOwnSongs}曲`, value: yen(total) });
       }
+      if (masteringStemSongs > 0) {
+        const total = 5000 * masteringStemSongs;
+        subtotal += total;
+        lines.push({ label: `ステムマスタリング × ${masteringStemSongs}曲`, value: yen(total) });
+      }
 
       if (recHours > 0) {
         const recTotal = Math.round(recHours * 3000);
@@ -266,6 +273,7 @@
       mixCountEls.large,
       masteringStandardEl,
       masteringOwnEl,
+      masteringStemEl,
       recDiscountEl,
       recHoursEl,
       editVocalEl,
