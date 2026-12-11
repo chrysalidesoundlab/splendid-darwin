@@ -149,6 +149,8 @@
 
       const hasMix = mixTier.price > 0;
       recDiscountEl.disabled = !hasMix;
+      mixSongsEl.disabled = !hasMix;
+      masteringSongsEl.disabled = masteringType === "none";
 
       const lines = [];
       let subtotal = 0;

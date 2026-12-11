@@ -1475,3 +1475,7 @@ section[id] {
   margin-left: 0.5rem;
   white-space: nowrap;
 }
+
+.sim-controls .input:disabled {
+  opacity: 0.45;
+}
