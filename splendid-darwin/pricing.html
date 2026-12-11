@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <script src="assets/js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <script src="assets/js/main.js?v=6" defer></script>
 </head>
 
 <body>
@@ -221,23 +221,25 @@
 
             <fieldset class="sim-service">
               <legend><span class="sim-service-num">02</span> Mixdown <span class="sim-service-price">¥12,000〜 / 曲</span></legend>
-              <div class="field-row">
+              <p class="sim-service-note">編成ごとに曲数を入れてください。曲によって編成が違っても、そのまま合計できます。</p>
+              <div class="field-row field-row-3">
                 <div class="field-group">
-                  <label class="field-label" for="sim-mix-tier">編成</label>
-                  <select class="select" id="sim-mix-tier">
-                    <option value="none" selected>依頼しない</option>
-                    <option value="small">小規模：¥12,000 / 曲</option>
-                    <option value="standard">標準：¥17,000 / 曲</option>
-                    <option value="large">大規模：¥20,000 / 曲</option>
-                  </select>
-                  <span class="field-help">小規模：弾き語り・ソロ等／標準：4ピースバンド・打ち込み等／大規模：トラック数多・高工数</span>
+                  <label class="field-label" for="sim-mix-small">小規模 ¥12,000</label>
+                  <input class="input tabular" id="sim-mix-small" type="number" min="0" max="30" value="0">
+                  <span class="field-help">弾き語り・ソロ等（曲）</span>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="sim-mix-songs">Mixする曲数</label>
-                  <input class="input tabular" id="sim-mix-songs" type="number" min="1" max="30" value="1">
-                  <span class="field-help">4〜6曲：EP割 ¥1,000引き／7曲以上：アルバム割 ¥2,000引き（1曲あたり）</span>
+                  <label class="field-label" for="sim-mix-standard">標準 ¥17,000</label>
+                  <input class="input tabular" id="sim-mix-standard" type="number" min="0" max="30" value="0">
+                  <span class="field-help">4ピースバンド・打ち込み等（曲）</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-mix-large">大規模 ¥20,000</label>
+                  <input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" value="0">
+                  <span class="field-help">トラック数多・高工数（曲）</span>
                 </div>
               </div>
+              <span class="field-help">Mix合計4〜6曲：EP割 ¥1,000引き／7曲以上：アルバム割 ¥2,000引き（1曲あたり）</span>
               <label class="check-row">
                 <input id="sim-rec-discount" type="checkbox">
                 <span>
@@ -249,20 +251,17 @@
 
             <fieldset class="sim-service">
               <legend><span class="sim-service-num">03</span> Mastering <span class="sim-service-price">¥3,000〜 / 曲</span></legend>
+              <p class="sim-service-note">区分ごとに曲数を入れてください。混在していても、そのまま合計できます。</p>
               <div class="field-row">
                 <div class="field-group">
-                  <label class="field-label" for="sim-mastering-type">区分</label>
-                  <select class="select" id="sim-mastering-type">
-                    <option value="none" selected>依頼しない</option>
-                    <option value="standard">通常：¥4,000 / 曲</option>
-                    <option value="own-mix">網本がMixした作品：¥3,000 / 曲</option>
-                  </select>
-                  <span class="field-help">再マスタリングも ¥3,000 / 曲です</span>
+                  <label class="field-label" for="sim-mastering-standard">通常 ¥4,000</label>
+                  <input class="input tabular" id="sim-mastering-standard" type="number" min="0" max="30" value="0">
+                  <span class="field-help">網本以外がMixした作品（曲）</span>
                 </div>
                 <div class="field-group">
-                  <label class="field-label" for="sim-mastering-songs">Masteringする曲数</label>
-                  <input class="input tabular" id="sim-mastering-songs" type="number" min="1" max="30" value="1">
-                  <span class="field-help">Mixの曲数とは別に数えてください</span>
+                  <label class="field-label" for="sim-mastering-own">網本Mix作品 ¥3,000</label>
+                  <input class="input tabular" id="sim-mastering-own" type="number" min="0" max="30" value="0">
+                  <span class="field-help">再マスタリングも同額（曲）</span>
                 </div>
               </div>
             </fieldset>

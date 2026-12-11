@@ -109,10 +109,13 @@
      ------------------------------------------------------------------------ */
   const sim = document.querySelector("[data-pricing-sim]");
   if (sim) {
-    const mixTierEl = sim.querySelector("#sim-mix-tier");
-    const mixSongsEl = sim.querySelector("#sim-mix-songs");
-    const masteringTypeEl = sim.querySelector("#sim-mastering-type");
-    const masteringSongsEl = sim.querySelector("#sim-mastering-songs");
+    const mixCountEls = {
+      small: sim.querySelector("#sim-mix-small"),
+      standard: sim.querySelector("#sim-mix-standard"),
+      large: sim.querySelector("#sim-mix-large"),
+    };
+    const masteringStandardEl = sim.querySelector("#sim-mastering-standard");
+    const masteringOwnEl = sim.querySelector("#sim-mastering-own");
     const recDiscountEl = sim.querySelector("#sim-rec-discount");
     const recHoursEl = sim.querySelector("#sim-rec-hours");
     const editVocalEl = sim.querySelector("#sim-edit-vocal");
@@ -126,31 +129,29 @@
     const copySimBtn = sim.querySelector("#sim-copy-btn");
     const copySimFeedback = sim.querySelector("#sim-copy-feedback");
 
-    const MIX_PRICES = {
-      none: { label: "Mixdown なし", price: 0 },
-      small: { label: "Mixdown（小規模）", price: 12000 },
-      standard: { label: "Mixdown（標準）", price: 17000 },
-      large: { label: "Mixdown（大規模）", price: 20000 },
-    };
+    const MIX_TIERS = [
+      { key: "small", label: "Mixdown（小規模）", price: 12000 },
+      { key: "standard", label: "Mixdown（標準）", price: 17000 },
+      { key: "large", label: "Mixdown（大規模）", price: 20000 },
+    ];
+    const countOf = (el) => Math.max(0, Math.min(30, Number.parseInt(el.value || "0", 10) || 0));
 
     const yen = (n) => `¥${n.toLocaleString("ja-JP")}`;
     let lastSummaryText = "";
 
     const renderSimulation = () => {
-      const mixTier = MIX_PRICES[mixTierEl.value] || MIX_PRICES.none;
-      const mixSongs = Math.max(1, Math.min(30, Number.parseInt(mixSongsEl.value || "1", 10) || 1));
-      const masteringType = masteringTypeEl.value;
-      const masteringSongs = Math.max(1, Math.min(30, Number.parseInt(masteringSongsEl.value || "1", 10) || 1));
+      const mixCounts = MIX_TIERS.map((tier) => ({ ...tier, songs: countOf(mixCountEls[tier.key]) }));
+      const mixSongs = mixCounts.reduce((sum, tier) => sum + tier.songs, 0);
+      const masteringStandardSongs = countOf(masteringStandardEl);
+      const masteringOwnSongs = countOf(masteringOwnEl);
       const wantRecDiscount = recDiscountEl.checked;
       const recHours = Math.max(0, Math.min(100, Number.parseFloat(recHoursEl.value || "0") || 0));
       const editVocal = Math.max(0, Math.min(100, Number.parseInt(editVocalEl.value || "0", 10) || 0));
       const editOther = Math.max(0, Math.min(100, Number.parseInt(editOtherEl.value || "0", 10) || 0));
       const isCorporate = corporateEl.checked;
 
-      const hasMix = mixTier.price > 0;
+      const hasMix = mixSongs > 0;
       recDiscountEl.disabled = !hasMix;
-      mixSongsEl.disabled = !hasMix;
-      masteringSongsEl.disabled = masteringType === "none";
 
       const lines = [];
       let subtotal = 0;
@@ -167,9 +168,11 @@
       }
 
       if (hasMix) {
-        const mixTotal = mixTier.price * mixSongs;
-        subtotal += mixTotal;
-        lines.push({ label: `${mixTier.label} × ${mixSongs}曲`, value: yen(mixTotal) });
+        mixCounts.filter((tier) => tier.songs > 0).forEach((tier) => {
+          const tierTotal = tier.price * tier.songs;
+          subtotal += tierTotal;
+          lines.push({ label: `${tier.label} × ${tier.songs}曲`, value: yen(tierTotal) });
+        });
 
         let multiDiscountPerSong = 0;
         let multiDiscountName = "";
@@ -194,14 +197,15 @@
         }
       }
 
-      if (masteringType !== "none") {
-        const masterUnit = masteringType === "own-mix" ? 3000 : 4000;
-        const masterTotal = masterUnit * masteringSongs;
-        subtotal += masterTotal;
-        lines.push({
-          label: `Mastering（${masteringType === "own-mix" ? "網本Mix作品" : "通常"}）× ${masteringSongs}曲`,
-          value: yen(masterTotal),
-        });
+      if (masteringStandardSongs > 0) {
+        const total = 4000 * masteringStandardSongs;
+        subtotal += total;
+        lines.push({ label: `Mastering（通常）× ${masteringStandardSongs}曲`, value: yen(total) });
+      }
+      if (masteringOwnSongs > 0) {
+        const total = 3000 * masteringOwnSongs;
+        subtotal += total;
+        lines.push({ label: `Mastering（網本Mix作品）× ${masteringOwnSongs}曲`, value: yen(total) });
       }
 
       if (recHours > 0) {
@@ -257,10 +261,11 @@
     };
 
     [
-      mixTierEl,
-      mixSongsEl,
-      masteringTypeEl,
-      masteringSongsEl,
+      mixCountEls.small,
+      mixCountEls.standard,
+      mixCountEls.large,
+      masteringStandardEl,
+      masteringOwnEl,
       recDiscountEl,
       recHoursEl,
       editVocalEl,
