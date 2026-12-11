@@ -110,8 +110,9 @@
   const sim = document.querySelector("[data-pricing-sim]");
   if (sim) {
     const mixTierEl = sim.querySelector("#sim-mix-tier");
-    const songsEl = sim.querySelector("#sim-songs");
-    const masteringEl = sim.querySelector("#sim-mastering");
+    const mixSongsEl = sim.querySelector("#sim-mix-songs");
+    const masteringTypeEl = sim.querySelector("#sim-mastering-type");
+    const masteringSongsEl = sim.querySelector("#sim-mastering-songs");
     const recDiscountEl = sim.querySelector("#sim-rec-discount");
     const recHoursEl = sim.querySelector("#sim-rec-hours");
     const editVocalEl = sim.querySelector("#sim-edit-vocal");
@@ -137,10 +138,11 @@
 
     const renderSimulation = () => {
       const mixTier = MIX_PRICES[mixTierEl.value] || MIX_PRICES.none;
-      const songs = Math.max(1, Math.min(30, Number.parseInt(songsEl.value || "1", 10) || 1));
-      const wantMastering = masteringEl.checked;
+      const mixSongs = Math.max(1, Math.min(30, Number.parseInt(mixSongsEl.value || "1", 10) || 1));
+      const masteringType = masteringTypeEl.value;
+      const masteringSongs = Math.max(1, Math.min(30, Number.parseInt(masteringSongsEl.value || "1", 10) || 1));
       const wantRecDiscount = recDiscountEl.checked;
-      const recHours = Math.max(0, Math.min(100, Number.parseInt(recHoursEl.value || "0", 10) || 0));
+      const recHours = Math.max(0, Math.min(100, Number.parseFloat(recHoursEl.value || "0") || 0));
       const editVocal = Math.max(0, Math.min(100, Number.parseInt(editVocalEl.value || "0", 10) || 0));
       const editOther = Math.max(0, Math.min(100, Number.parseInt(editOtherEl.value || "0", 10) || 0));
       const isCorporate = corporateEl.checked;
@@ -151,74 +153,59 @@
       const lines = [];
       let subtotal = 0;
 
+      if (editVocal > 0) {
+        const vocalTotal = editVocal * 4000;
+        subtotal += vocalTotal;
+        lines.push({ label: `EDIT（メインボーカル補正）× ${editVocal}パート`, value: yen(vocalTotal) });
+      }
+      if (editOther > 0) {
+        const otherTotal = editOther * 2000;
+        subtotal += otherTotal;
+        lines.push({ label: `EDIT（リズム修正・BGV補正など）× ${editOther}パート`, value: yen(otherTotal) });
+      }
+
       if (hasMix) {
-        const mixTotal = mixTier.price * songs;
+        const mixTotal = mixTier.price * mixSongs;
         subtotal += mixTotal;
-        lines.push({
-          label: `${mixTier.label} × ${songs}曲`,
-          value: yen(mixTotal),
-        });
+        lines.push({ label: `${mixTier.label} × ${mixSongs}曲`, value: yen(mixTotal) });
 
         let multiDiscountPerSong = 0;
         let multiDiscountName = "";
-        if (songs >= 7) {
+        if (mixSongs >= 7) {
           multiDiscountPerSong = 2000;
           multiDiscountName = "アルバム割（7曲以上）";
-        } else if (songs >= 4) {
+        } else if (mixSongs >= 4) {
           multiDiscountPerSong = 1000;
           multiDiscountName = "EP割（4〜6曲）";
         }
-
         const recDiscountPerSong = wantRecDiscount ? 2000 : 0;
         const perSongDiscount = multiDiscountPerSong + recDiscountPerSong;
-
         if (perSongDiscount > 0) {
-          const totalDiscount = perSongDiscount * songs;
+          const totalDiscount = perSongDiscount * mixSongs;
           subtotal -= totalDiscount;
           const tags = [multiDiscountName, wantRecDiscount ? "Rec割" : ""].filter(Boolean).join(" + ");
           lines.push({
-            label: `${tags}（${yen(perSongDiscount)}/曲引き）× ${songs}曲`,
+            label: `${tags}（${yen(perSongDiscount)}/曲引き）× ${mixSongs}曲`,
             value: `-${yen(totalDiscount)}`,
             isDiscount: true,
           });
         }
       }
 
-      if (wantMastering) {
-        const masterUnit = hasMix ? 3000 : 4000;
-        const masterTotal = masterUnit * songs;
+      if (masteringType !== "none") {
+        const masterUnit = masteringType === "own-mix" ? 3000 : 4000;
+        const masterTotal = masterUnit * masteringSongs;
         subtotal += masterTotal;
         lines.push({
-          label: `Mastering（${hasMix ? "網本Mix担当価格" : "通常"}）× ${songs}曲`,
+          label: `Mastering（${masteringType === "own-mix" ? "網本Mix作品" : "通常"}）× ${masteringSongs}曲`,
           value: yen(masterTotal),
         });
       }
 
       if (recHours > 0) {
-        const recTotal = recHours * 3000;
+        const recTotal = Math.round(recHours * 3000);
         subtotal += recTotal;
-        lines.push({
-          label: `REC・立会い（Mix, Mastering）× ${recHours}h`,
-          value: yen(recTotal),
-        });
-      }
-
-      if (editVocal > 0) {
-        const vocalTotal = editVocal * 4000;
-        subtotal += vocalTotal;
-        lines.push({
-          label: `EDIT（メインボーカル補正）× ${editVocal}パート`,
-          value: yen(vocalTotal),
-        });
-      }
-
-      if (editOther > 0) {
-        const otherTotal = editOther * 2000;
-        subtotal += otherTotal;
-        lines.push({
-          label: `EDIT（リズム修正・BGV補正など）× ${editOther}パート`,
-          value: yen(otherTotal),
-        });
+        lines.push({ label: `REC・立会い × ${recHours}h`, value: yen(recTotal) });
       }
 
       let finalTotal = subtotal;
@@ -234,7 +221,7 @@
       breakdownEl.innerHTML = "";
       if (lines.length === 0) {
         const li = document.createElement("li");
-        li.innerHTML = "<span>項目を選択してください</span><span class='tabular'>¥0</span>";
+        li.innerHTML = "<span>依頼したい作業を選んでください</span><span class='tabular'>¥0</span>";
         breakdownEl.appendChild(li);
       } else {
         lines.forEach((line) => {
@@ -269,8 +256,9 @@
 
     [
       mixTierEl,
-      songsEl,
-      masteringEl,
+      mixSongsEl,
+      masteringTypeEl,
+      masteringSongsEl,
       recDiscountEl,
       recHoursEl,
       editVocalEl,

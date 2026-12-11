@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <script src="assets/js/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <script src="assets/js/main.js?v=4" defer></script>
 </head>
 
 <body>
@@ -196,73 +196,96 @@
             <span class="section-num">02</span>
             <h2 class="section-title" id="sim-heading">料金シミュレーター</h2>
           </div>
-          <p class="section-note">複数曲割・Rec割や法人加算を自動で反映します</p>
+          <p class="section-note">必要な作業だけを選んでください。単品のご依頼でも計算できます</p>
         </div>
 
         <div class="sim-layout" data-pricing-sim>
           <div class="sim-controls">
-            <div class="field-row">
-              <div class="field-group">
-                <label class="field-label" for="sim-mix-tier">Mixdown 編成</label>
-                <select class="select" id="sim-mix-tier">
-                  <option value="standard" selected>標準：¥17,000 / 曲</option>
-                  <option value="small">小規模：¥12,000 / 曲</option>
-                  <option value="large">大規模：¥20,000 / 曲</option>
-                  <option value="none">Mixdown を依頼しない</option>
-                </select>
-                <span class="field-help">標準：4ピースバンド・打ち込み等／小規模：弾き語り・ソロ等／大規模：トラック数多・高工数</span>
+            <p class="sim-intro">依頼したい作業の欄だけ入力してください。使わない作業は「依頼しない」／0のままで大丈夫です。</p>
+
+            <fieldset class="sim-service">
+              <legend><span class="sim-service-num">01</span> EDIT <span class="sim-service-price">¥2,000〜 / パート</span></legend>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="sim-edit-vocal">メインボーカル補正</label>
+                  <input class="input tabular" id="sim-edit-vocal" type="number" min="0" max="100" value="0">
+                  <span class="field-help">¥4,000 / 1パート（全曲分の合計）</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-edit-other">リズム修正・BGV補正など</label>
+                  <input class="input tabular" id="sim-edit-other" type="number" min="0" max="100" value="0">
+                  <span class="field-help">¥2,000 / 1パート（全曲分の合計）</span>
+                </div>
               </div>
+            </fieldset>
 
-              <div class="field-group">
-                <label class="field-label" for="sim-songs">曲数</label>
-                <input class="input tabular" id="sim-songs" type="number" min="1" max="30" value="1">
-                <span class="field-help">4〜6曲：EP割／7曲以上：アルバム割</span>
+            <fieldset class="sim-service">
+              <legend><span class="sim-service-num">02</span> Mixdown <span class="sim-service-price">¥12,000〜 / 曲</span></legend>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="sim-mix-tier">編成</label>
+                  <select class="select" id="sim-mix-tier">
+                    <option value="none" selected>依頼しない</option>
+                    <option value="small">小規模：¥12,000 / 曲</option>
+                    <option value="standard">標準：¥17,000 / 曲</option>
+                    <option value="large">大規模：¥20,000 / 曲</option>
+                  </select>
+                  <span class="field-help">小規模：弾き語り・ソロ等／標準：4ピースバンド・打ち込み等／大規模：トラック数多・高工数</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-mix-songs">Mixする曲数</label>
+                  <input class="input tabular" id="sim-mix-songs" type="number" min="1" max="30" value="1">
+                  <span class="field-help">4〜6曲：EP割 ¥1,000引き／7曲以上：アルバム割 ¥2,000引き（1曲あたり）</span>
+                </div>
               </div>
-            </div>
+              <label class="check-row">
+                <input id="sim-rec-discount" type="checkbox">
+                <span>
+                  <span class="check-title">網本がレコーディングを担当した作品（Rec割）</span>
+                  <span class="check-sub">Mix 1曲につき ¥2,000引き（EP割・アルバム割と併用可）</span>
+                </span>
+              </label>
+            </fieldset>
 
-            <label class="check-row">
-              <input id="sim-mastering" type="checkbox" checked>
-              <span>
-                <span class="check-title">Mastering を依頼する</span>
-                <span class="check-sub">Mixと同時ご依頼で ¥3,000 / 1曲（Masteringのみの場合は ¥4,000 / 1曲）</span>
-              </span>
-            </label>
-
-            <label class="check-row">
-              <input id="sim-rec-discount" type="checkbox">
-              <span>
-                <span class="check-title">網本がレコーディングを担当した作品（Rec割）</span>
-                <span class="check-sub">Mix 1曲につき ¥2,000引き（EP割併用で ¥3,000引き / アルバム割併用で ¥4,000引き）</span>
-              </span>
-            </label>
-
-            <div class="field-group">
-              <label class="field-label" for="sim-rec-hours">REC・立会い（Mix, Mastering）時間</label>
-              <input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" value="0">
-              <span class="field-help">¥3,000 / 1h（※交通費別途）</span>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group">
-                <label class="field-label" for="sim-edit-vocal">EDIT：メインボーカル補正</label>
-                <input class="input tabular" id="sim-edit-vocal" type="number" min="0" max="100" value="0">
-                <span class="field-help">¥4,000 / 1パート</span>
+            <fieldset class="sim-service">
+              <legend><span class="sim-service-num">03</span> Mastering <span class="sim-service-price">¥3,000〜 / 曲</span></legend>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label" for="sim-mastering-type">区分</label>
+                  <select class="select" id="sim-mastering-type">
+                    <option value="none" selected>依頼しない</option>
+                    <option value="standard">通常：¥4,000 / 曲</option>
+                    <option value="own-mix">網本がMixした作品：¥3,000 / 曲</option>
+                  </select>
+                  <span class="field-help">過去に網本がMixした作品の再マスタリングも ¥3,000 / 曲です</span>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-mastering-songs">Masteringする曲数</label>
+                  <input class="input tabular" id="sim-mastering-songs" type="number" min="1" max="30" value="1">
+                  <span class="field-help">Mixの曲数とは別に数えてください</span>
+                </div>
               </div>
+            </fieldset>
 
+            <fieldset class="sim-service">
+              <legend><span class="sim-service-num">04</span> REC・立会い <span class="sim-service-price">¥3,000 / 1h</span></legend>
               <div class="field-group">
-                <label class="field-label" for="sim-edit-other">EDIT：リズム修正・BGV補正など</label>
-                <input class="input tabular" id="sim-edit-other" type="number" min="0" max="100" value="0">
-                <span class="field-help">¥2,000 / 1パート</span>
+                <label class="field-label" for="sim-rec-hours">レコーディング／立会いMix・Masteringの時間</label>
+                <input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0">
+                <span class="field-help">0.5時間単位で入力できます（交通費は別途）</span>
               </div>
-            </div>
+            </fieldset>
 
-            <label class="check-row">
-              <input id="sim-corporate" type="checkbox">
-              <span>
-                <span class="check-title">事務所・法人様経由のお支払い（+10%）</span>
-                <span class="check-sub">消費税相当額として10%を上乗せします</span>
-              </span>
-            </label>
+            <fieldset class="sim-service">
+              <legend><span class="sim-service-num">05</span> お支払い条件</legend>
+              <label class="check-row">
+                <input id="sim-corporate" type="checkbox">
+                <span>
+                  <span class="check-title">事務所・法人様経由のお支払い（+10%）</span>
+                  <span class="check-sub">消費税相当額として合計に10%を上乗せします</span>
+                </span>
+              </label>
+            </fieldset>
           </div>
 
           <aside class="sim-summary" aria-live="polite" aria-label="概算見積もり結果">
@@ -270,7 +293,7 @@
             <ul class="sim-breakdown" id="sim-breakdown"></ul>
             <div class="sim-total-row">
               <span class="sim-total-label">概算合計</span>
-              <span class="sim-total-amount tabular" id="sim-total">¥20,000</span>
+              <span class="sim-total-amount tabular" id="sim-total">¥0</span>
             </div>
             <p class="sim-notes" id="sim-notes"></p>
             <div class="sim-actions">
@@ -282,7 +305,7 @@
         </div>
         <div class="sim-mobile-total" aria-hidden="true">
           <span>概算合計</span>
-          <span class="tabular" id="sim-total-mobile">¥20,000</span>
+          <span class="tabular" id="sim-total-mobile">¥0</span>
         </div>
       </div>
     </section>
