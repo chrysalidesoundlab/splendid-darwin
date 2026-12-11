@@ -145,6 +145,7 @@
 
     const yen = (n) => `¥${n.toLocaleString("ja-JP")}`;
     let lastSummaryText = "";
+let lastState = null;
 
     const renderSimulation = () => {
       const mixCounts = MIX_TIERS.map((tier) => ({ ...tier, songs: countOf(mixCountEls[tier.key]) }));
@@ -287,7 +288,12 @@
       notes.push("※ライブ録音のミックスダウン、オンラインDTMレッスンは別途お見積り（要相談）となります。");
       notesEl.textContent = notes.join(" ");
 
-      lastSummaryText = [
+      lastState = {
+recHours, editVocal, editOther, mixCounts, mixSongs, recDiscountSongs,
+masteringStandardSongs, masteringOwnSongs, masteringStemSongs,
+isCorporate, lines, finalTotal,
+};
+lastSummaryText = [
         "【chrysalide sound lab 概算見積もり】",
         ...lines.map((l) => `・${l.label}: ${l.value}`),
         `概算合計: ${yen(finalTotal)}`,
@@ -311,7 +317,89 @@
       el.addEventListener("change", renderSimulation);
     });
 
-    copySimBtn?.addEventListener("click", async () => {
+   
+const templateBtn = sim.querySelector("#sim-template-btn");
+const templateWrap = sim.querySelector("#sim-template-wrap");
+const templateTextEl = sim.querySelector("#sim-template-text");
+const templateCopyBtn = sim.querySelector("#sim-template-copy-btn");
+
+const buildTemplate = () => {
+const st = lastState;
+if (!st || st.lines.length === 0) return null;
+const out = [];
+out.push("");
+st.lines.forEach((l) => out.push(`・${l.label}: ${l.value}`));
+out.push(`概算合計: ${yen(st.finalTotal)}`);
+out.push("");
+out.push("・アーティスト名 / バンド名：");
+out.push("・担当者名：");
+if (st.recHours > 0) {
+out.push("");
+out.push("");
+out.push(`・希望時間：${st.recHours}時間`);
+out.push("・収録内容（録音する楽器・パート、人数）：");
+out.push("・曲数、楽曲名、テンポ、キー：");
+out.push("・ご希望の日程（候補を複数）、スタジオ候補：");
+out.push("・ドラム録音の場合、キット構成（タムの数、シンバルの枚数、スネア等の持ち込み有無）：");
+out.push("・レンタル機材・アンプ等の希望：");
+}
+if (st.editVocal > 0 || st.editOther > 0) {
+out.push("");
+out.push("");
+if (st.editVocal > 0) out.push(`・メインボーカル補正：${st.editVocal}パート`);
+if (st.editOther > 0) out.push(`・リズム修正・BGV補正など：${st.editOther}パート`);
+out.push("・補正の希望（自然に / しっかり目など）：");
+out.push("・素材の形式（マルチトラック / プロジェクトファイル、使用DAW）：");
+}
+if (st.mixSongs > 0) {
+out.push("");
+out.push("");
+out.push("・楽曲名、テンポ、キー：");
+out.push("・各曲の編成・トラック数の目安（バンド / 打ち込み / 弾き語り等）：");
+if (st.recDiscountSongs > 0) out.push(`・網本がレコーディングした曲（${st.recDiscountSongs}曲）の曲名：`);
+out.push("・配信媒体（CD / サブスク / MV等）：");
+out.push("・（任意）プリプロ、ラフミックス、リファレンス、ご要望：");
+}
+const masteringSongs = st.masteringStandardSongs + st.masteringOwnSongs + st.masteringStemSongs;
+if (masteringSongs > 0) {
+out.push("");
+out.push("");
+out.push("・楽曲名：");
+if (st.masteringOwnSongs > 0) out.push(`・網本がMixした作品：${st.masteringOwnSongs}曲`);
+if (st.masteringStemSongs > 0) out.push(`・ステムマスタリング：${st.masteringStemSongs}曲`);
+out.push("・配信媒体（CD / サブスク / MV等）：");
+out.push("・（任意）リファレンス、ご要望：");
+}
+out.push("");
+out.push("・ご希望の納品時期：");
+out.push(`・お支払い：${st.isCorporate? "事務所・法人様経由": "個人"}`);
+if (st.editVocal > 0 || st.editOther > 0 || st.mixSongs > 0 || masteringSongs > 0) {
+out.push("・ファイル共有サービスURL：");
+}
+return out.join("\n");
+};
+
+templateBtn?.addEventListener("click", () => {
+const text = buildTemplate();
+if (!text) {
+flashFeedback(copySimFeedback, "先に作業を選んでください");
+return;
+}
+templateTextEl.textContent = text;
+templateWrap.hidden = false;
+templateWrap.scrollIntoView({ behavior: "smooth", block: "nearest"});
+});
+
+templateCopyBtn?.addEventListener("click", async () => {
+try {
+await copyText(templateTextEl.textContent);
+flashFeedback(copySimFeedback, "問い合わせ文をコピーしました");
+} catch {
+flashFeedback(copySimFeedback, "コピーに失敗しました");
+}
+});
+
+copySimBtn?.addEventListener("click", async () => {
       try {
         await copyText(lastSummaryText);
         flashFeedback(copySimFeedback, "見積もり内訳をコピーしました");
