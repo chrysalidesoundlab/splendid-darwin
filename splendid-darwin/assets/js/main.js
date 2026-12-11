@@ -327,7 +327,7 @@ const buildTemplate = () => {
 const st = lastState;
 if (!st || st.lines.length === 0) return null;
 const out = [];
-out.push("");
+out.push("ご依頼内容");
 st.lines.forEach((l) => out.push(`・${l.label}: ${l.value}`));
 out.push(`概算合計: ${yen(st.finalTotal)}`);
 out.push("");
@@ -335,7 +335,7 @@ out.push("・アーティスト名 / バンド名：");
 out.push("・担当者名：");
 if (st.recHours > 0) {
 out.push("");
-out.push("");
+out.push("Recordingについて");
 out.push(`・希望時間：${st.recHours}時間`);
 out.push("・収録内容（録音する楽器・パート、人数）：");
 out.push("・曲数、楽曲名、テンポ、キー：");
@@ -345,7 +345,7 @@ out.push("・レンタル機材・アンプ等の希望：");
 }
 if (st.editVocal > 0 || st.editOther > 0) {
 out.push("");
-out.push("");
+out.push("Editについて");
 if (st.editVocal > 0) out.push(`・メインボーカル補正：${st.editVocal}パート`);
 if (st.editOther > 0) out.push(`・リズム修正・BGV補正など：${st.editOther}パート`);
 out.push("・補正の希望（自然に / しっかり目など）：");
@@ -353,7 +353,7 @@ out.push("・素材の形式（マルチトラック / プロジェクトファ�
 }
 if (st.mixSongs > 0) {
 out.push("");
-out.push("");
+out.push("Mixについて");
 out.push("・楽曲名、テンポ、キー：");
 out.push("・各曲の編成・トラック数の目安（バンド / 打ち込み / 弾き語り等）：");
 if (st.recDiscountSongs > 0) out.push(`・網本がレコーディングした曲（${st.recDiscountSongs}曲）の曲名：`);
@@ -363,7 +363,7 @@ out.push("・（任意）プリプロ、ラフミックス、リファレンス�
 const masteringSongs = st.masteringStandardSongs + st.masteringOwnSongs + st.masteringStemSongs;
 if (masteringSongs > 0) {
 out.push("");
-out.push("");
+out.push("Masteringについて");
 out.push("・楽曲名：");
 if (st.masteringOwnSongs > 0) out.push(`・網本がMixした作品：${st.masteringOwnSongs}曲`);
 if (st.masteringStemSongs > 0) out.push(`・ステムマスタリング：${st.masteringStemSongs}曲`);
