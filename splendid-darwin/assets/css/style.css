@@ -1496,3 +1496,32 @@ section[id] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Plainer pass: less decoration, tighter rhythm */
+.section {
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.section-header {
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.equip-tags {
+  gap: 0.35rem 1.1rem;
+}
+
+.equip-tag {
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 400;
+}
