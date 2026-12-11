@@ -128,6 +128,12 @@
     const totalMobileEl = document.querySelector("#sim-total-mobile");
     const notesEl = sim.querySelector("#sim-notes");
     const copySimBtn = sim.querySelector("#sim-copy-btn");
+    const subEls = {
+      rec: sim.querySelector("#sim-sub-rec"),
+      edit: sim.querySelector("#sim-sub-edit"),
+      mix: sim.querySelector("#sim-sub-mix"),
+      mastering: sim.querySelector("#sim-sub-mastering"),
+    };
     const copySimFeedback = sim.querySelector("#sim-copy-feedback");
 
     const MIX_TIERS = [
@@ -158,21 +164,25 @@
 
       const lines = [];
       let subtotal = 0;
+      const serviceTotals = { rec: 0, edit: 0, mix: 0, mastering: 0 };
 
       if (recHours > 0) {
         const recTotal = Math.round(recHours * 3000);
         subtotal += recTotal;
+        serviceTotals.rec += recTotal;
         lines.push({ label: `REC・立会い × ${recHours}h`, value: yen(recTotal) });
       }
 
       if (editVocal > 0) {
         const vocalTotal = editVocal * 4000;
         subtotal += vocalTotal;
+        serviceTotals.edit += vocalTotal;
         lines.push({ label: `EDIT（メインボーカル補正）× ${editVocal}パート`, value: yen(vocalTotal) });
       }
       if (editOther > 0) {
         const otherTotal = editOther * 2000;
         subtotal += otherTotal;
+        serviceTotals.edit += otherTotal;
         lines.push({ label: `EDIT（リズム修正・BGV補正など）× ${editOther}パート`, value: yen(otherTotal) });
       }
 
@@ -180,6 +190,7 @@
         mixCounts.filter((tier) => tier.songs > 0).forEach((tier) => {
           const tierTotal = tier.price * tier.songs;
           subtotal += tierTotal;
+          serviceTotals.mix += tierTotal;
           lines.push({ label: `${tier.label} × ${tier.songs}曲`, value: yen(tierTotal) });
         });
 
@@ -195,6 +206,7 @@
         if (multiDiscountPerSong > 0) {
           const totalDiscount = multiDiscountPerSong * mixSongs;
           subtotal -= totalDiscount;
+          serviceTotals.mix -= totalDiscount;
           lines.push({
             label: `${multiDiscountName}（${yen(multiDiscountPerSong)}/曲引き）× ${mixSongs}曲`,
             value: `-${yen(totalDiscount)}`,
@@ -204,6 +216,7 @@
         if (recDiscountSongs > 0) {
           const totalDiscount = 2000 * recDiscountSongs;
           subtotal -= totalDiscount;
+          serviceTotals.mix -= totalDiscount;
           lines.push({
             label: `Rec割（¥2,000/曲引き）× ${recDiscountSongs}曲`,
             value: `-${yen(totalDiscount)}`,
@@ -215,16 +228,19 @@
       if (masteringStandardSongs > 0) {
         const total = 4000 * masteringStandardSongs;
         subtotal += total;
+        serviceTotals.mastering += total;
         lines.push({ label: `Mastering（通常）× ${masteringStandardSongs}曲`, value: yen(total) });
       }
       if (masteringOwnSongs > 0) {
         const total = 3000 * masteringOwnSongs;
         subtotal += total;
+        serviceTotals.mastering += total;
         lines.push({ label: `Mastering（網本Mix作品）× ${masteringOwnSongs}曲`, value: yen(total) });
       }
       if (masteringStemSongs > 0) {
         const total = 5000 * masteringStemSongs;
         subtotal += total;
+        serviceTotals.mastering += total;
         lines.push({ label: `ステムマスタリング × ${masteringStemSongs}曲`, value: yen(total) });
       }
 
@@ -258,12 +274,15 @@
         });
       }
 
+      Object.entries(subEls).forEach(([key, el]) => {
+        if (el) el.textContent = serviceTotals[key] > 0 ? yen(serviceTotals[key]) : "";
+      });
       totalEl.textContent = yen(finalTotal);
       if (totalMobileEl) totalMobileEl.textContent = yen(finalTotal);
 
       const notes = [];
       if (recHours > 0) {
-        notes.push("※REC・立会いは、川崎からの交通費を別途請求いたします。");
+        notes.push("※REC・立会いは、神奈川県川崎市多摩区からの交通費を別途請求いたします。");
       }
       notes.push("※ライブ録音のミックスダウン、オンラインDTMレッスンは別途お見積り（要相談）となります。");
       notesEl.textContent = notes.join(" ");

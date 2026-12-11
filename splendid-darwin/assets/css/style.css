@@ -1583,3 +1583,35 @@ section[id] {
 @media (max-width: 480px) {
   .sim-select { width: 7rem; }
 }
+
+/* Simulator accordion */
+.sim-acc { padding: 0; }
+.sim-acc summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.sim-acc summary::-webkit-details-marker { display: none; }
+.sim-acc-name::after {
+  content: "+";
+  margin-left: 0.6rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+.sim-acc[open] .sim-acc-name::after { content: "−"; }
+.sim-acc-sub { font-size: 0.92rem; font-weight: 500; }
+.sim-acc-body { padding: 0 1.15rem 1.1rem; }
+.sim-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+.sim-num .input { width: 6.5rem; text-align: right; }
+.sim-unit { font-size: 0.85rem; color: var(--ink-muted); min-width: 2.6em; }

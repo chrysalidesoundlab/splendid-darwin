@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=15">
-  <script src="assets/js/main.js?v=15" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <script src="assets/js/main.js?v=16" defer></script>
 </head>
 
 <body>
@@ -91,7 +91,7 @@
                 <dd>¥3,000 / 1h</dd>
               </div>
             </dl>
-            <p class="price-footnote">※川崎からの交通費を別途請求いたします。</p>
+            <p class="price-footnote">※神奈川県川崎市多摩区からの交通費を別途請求いたします。</p>
           </article>
 
           <article class="price-card">
@@ -200,62 +200,70 @@
         <div class="sim-layout" data-pricing-sim>
           <div class="sim-controls">
 
-            <fieldset class="sim-service">
-              <legend>REC・立会い</legend>
+            <details class="sim-service sim-acc" open>
+              <summary><span class="sim-acc-name">REC・立会い</span><span class="sim-acc-sub tabular" id="sim-sub-rec"></span></summary>
+              <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-rec-hours">レコーディング／立会いMix・Mastering<span class="sim-row-sub">¥3,000 / 1h（交通費は別途）</span></label>
-                <select class="select sim-select" id="sim-rec-hours"><option value="0">0時間</option><option value="0.5">0.5時間</option><option value="1">1時間</option><option value="1.5">1.5時間</option><option value="2">2時間</option><option value="2.5">2.5時間</option><option value="3">3時間</option><option value="3.5">3.5時間</option><option value="4">4時間</option><option value="4.5">4.5時間</option><option value="5">5時間</option><option value="5.5">5.5時間</option><option value="6">6時間</option><option value="6.5">6.5時間</option><option value="7">7時間</option><option value="7.5">7.5時間</option><option value="8">8時間</option><option value="8.5">8.5時間</option><option value="9">9時間</option><option value="9.5">9.5時間</option><option value="10">10時間</option><option value="10.5">10.5時間</option><option value="11">11時間</option><option value="11.5">11.5時間</option><option value="12">12時間</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-rec-hours" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"><span class="sim-unit">時間</span></span>
               </div>
-            </fieldset>
+              </div>
+            </details>
 
-            <fieldset class="sim-service">
-              <legend>EDIT</legend>
+            <details class="sim-service sim-acc">
+              <summary><span class="sim-acc-name">EDIT</span><span class="sim-acc-sub tabular" id="sim-sub-edit"></span></summary>
+              <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-edit-vocal">メインボーカル補正<span class="sim-row-sub">¥4,000 / 1パート（全曲分の合計）</span></label>
-                <select class="select sim-select" id="sim-edit-vocal"><option value="0">0パート</option><option value="1">1パート</option><option value="2">2パート</option><option value="3">3パート</option><option value="4">4パート</option><option value="5">5パート</option><option value="6">6パート</option><option value="7">7パート</option><option value="8">8パート</option><option value="9">9パート</option><option value="10">10パート</option><option value="11">11パート</option><option value="12">12パート</option><option value="13">13パート</option><option value="14">14パート</option><option value="15">15パート</option><option value="16">16パート</option><option value="17">17パート</option><option value="18">18パート</option><option value="19">19パート</option><option value="20">20パート</option><option value="21">21パート</option><option value="22">22パート</option><option value="23">23パート</option><option value="24">24パート</option><option value="25">25パート</option><option value="26">26パート</option><option value="27">27パート</option><option value="28">28パート</option><option value="29">29パート</option><option value="30">30パート</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-edit-vocal" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-edit-other">リズム修正・BGV補正など<span class="sim-row-sub">¥2,000 / 1パート（全曲分の合計）</span></label>
-                <select class="select sim-select" id="sim-edit-other"><option value="0">0パート</option><option value="1">1パート</option><option value="2">2パート</option><option value="3">3パート</option><option value="4">4パート</option><option value="5">5パート</option><option value="6">6パート</option><option value="7">7パート</option><option value="8">8パート</option><option value="9">9パート</option><option value="10">10パート</option><option value="11">11パート</option><option value="12">12パート</option><option value="13">13パート</option><option value="14">14パート</option><option value="15">15パート</option><option value="16">16パート</option><option value="17">17パート</option><option value="18">18パート</option><option value="19">19パート</option><option value="20">20パート</option><option value="21">21パート</option><option value="22">22パート</option><option value="23">23パート</option><option value="24">24パート</option><option value="25">25パート</option><option value="26">26パート</option><option value="27">27パート</option><option value="28">28パート</option><option value="29">29パート</option><option value="30">30パート</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-edit-other" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">パート</span></span>
               </div>
-            </fieldset>
+              </div>
+            </details>
 
-            <fieldset class="sim-service">
-              <legend>Mixdown</legend>
+            <details class="sim-service sim-acc">
+              <summary><span class="sim-acc-name">Mixdown</span><span class="sim-acc-sub tabular" id="sim-sub-mix"></span></summary>
+              <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-small">小規模<span class="sim-row-sub">弾き語り・ソロ等　¥12,000 / 曲</span></label>
-                <select class="select sim-select" id="sim-mix-small"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-small" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-standard">標準<span class="sim-row-sub">バンド、80トラックまでの打ち込み楽曲　¥17,000 / 曲</span></label>
-                <select class="select sim-select" id="sim-mix-standard"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-standard" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mix-large">大規模<span class="sim-row-sub">トラック数・作業工数が多い曲　¥20,000〜 / 曲（概算は¥20,000）</span></label>
-                <select class="select sim-select" id="sim-mix-large"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mix-large" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <p class="sim-note">Mix合計4〜6曲でEP割（¥1,000引き／曲）、7曲以上でアルバム割（¥2,000引き／曲）が自動で付きます。</p>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-rec-discount-songs">うち、網本がレコーディングした曲<span class="sim-row-sub">Rec割 ¥2,000引き / 曲（EP割・アルバム割と併用可）</span></label>
-                <select class="select sim-select" id="sim-rec-discount-songs"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-rec-discount-songs" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
-            </fieldset>
+              </div>
+            </details>
 
-            <fieldset class="sim-service">
-              <legend>Mastering</legend>
+            <details class="sim-service sim-acc">
+              <summary><span class="sim-acc-name">Mastering</span><span class="sim-acc-sub tabular" id="sim-sub-mastering"></span></summary>
+              <div class="sim-acc-body">
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-standard">通常<span class="sim-row-sub">網本以外がMixした作品　¥4,000 / 曲</span></label>
-                <select class="select sim-select" id="sim-mastering-standard"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-standard" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-own">網本Mix作品<span class="sim-row-sub">再マスタリングも同額　¥3,000 / 曲</span></label>
-                <select class="select sim-select" id="sim-mastering-own"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-own" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
               <div class="sim-row">
                 <label class="sim-row-label" for="sim-mastering-stem">ステムマスタリング<span class="sim-row-sub">¥5,000 / 曲</span></label>
-                <select class="select sim-select" id="sim-mastering-stem"><option value="0">0曲</option><option value="1">1曲</option><option value="2">2曲</option><option value="3">3曲</option><option value="4">4曲</option><option value="5">5曲</option><option value="6">6曲</option><option value="7">7曲</option><option value="8">8曲</option><option value="9">9曲</option><option value="10">10曲</option><option value="11">11曲</option><option value="12">12曲</option><option value="13">13曲</option><option value="14">14曲</option><option value="15">15曲</option><option value="16">16曲</option><option value="17">17曲</option><option value="18">18曲</option><option value="19">19曲</option><option value="20">20曲</option></select>
+                <span class="sim-num"><input class="input tabular" id="sim-mastering-stem" type="number" min="0" max="30" step="1" value="0" inputmode="decimal"><span class="sim-unit">曲</span></span>
               </div>
-            </fieldset>
+              </div>
+            </details>
 
             <fieldset class="sim-service">
               <legend>お支払い条件</legend>
